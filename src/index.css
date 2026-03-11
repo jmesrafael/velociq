@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* VelocIQ Design System — all HSL */
+    --color-bg-base: 216 31% 5%;
+    --color-bg-surface1: 213 19% 8%;
+    --color-bg-surface2: 213 22% 11%;
+    --color-border: 209 33% 18%;
+    --color-accent-green: 153 100% 50%;
+    --color-accent-blue: 191 100% 50%;
+    --color-warning: 43 100% 50%;
+    --color-danger: 351 100% 62%;
+    --color-text-primary: 210 30% 93%;
+    --color-text-secondary: 210 20% 56%;
+
+    /* Map to shadcn tokens */
+    --background: var(--color-bg-base);
+    --foreground: var(--color-text-primary);
+    --card: var(--color-bg-surface1);
+    --card-foreground: var(--color-text-primary);
+    --popover: var(--color-bg-surface1);
+    --popover-foreground: var(--color-text-primary);
+    --primary: var(--color-accent-green);
+    --primary-foreground: var(--color-bg-base);
+    --secondary: var(--color-bg-surface2);
+    --secondary-foreground: var(--color-text-primary);
+    --muted: var(--color-bg-surface2);
+    --muted-foreground: var(--color-text-secondary);
+    --accent: var(--color-bg-surface2);
+    --accent-foreground: var(--color-text-primary);
+    --destructive: var(--color-danger);
+    --destructive-foreground: var(--color-text-primary);
+    --border: var(--color-border);
+    --input: var(--color-border);
+    --ring: var(--color-accent-green);
+    --radius: 0.75rem;
+
+    --sidebar-background: var(--color-bg-surface1);
+    --sidebar-foreground: var(--color-text-primary);
+    --sidebar-primary: var(--color-accent-green);
+    --sidebar-primary-foreground: var(--color-bg-base);
+    --sidebar-accent: var(--color-bg-surface2);
+    --sidebar-accent-foreground: var(--color-text-primary);
+    --sidebar-border: var(--color-border);
+    --sidebar-ring: var(--color-accent-green);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    background-color: hsl(var(--color-bg-base));
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+/* Glass card */
+@layer components {
+  .glass-card {
+    background: hsla(var(--color-bg-surface1) / 0.85);
+    backdrop-filter: blur(20px);
+    border: 1px solid hsla(var(--color-accent-green) / 0.08);
+    border-radius: 16px;
+    box-shadow: 0 0 40px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.04);
+    transition: all 0.2s ease;
+  }
+  .glass-card:hover {
+    border-color: hsla(var(--color-accent-green) / 0.2);
+    box-shadow: 0 0 20px hsla(var(--color-accent-green) / 0.08);
+  }
+
+  /* Status badges */
+  .badge-good {
+    background: hsla(var(--color-accent-green) / 0.1);
+    color: hsl(var(--color-accent-green));
+    border: 1px solid hsla(var(--color-accent-green) / 0.25);
+  }
+  .badge-warning {
+    background: hsla(var(--color-warning) / 0.1);
+    color: hsl(var(--color-warning));
+    border: 1px solid hsla(var(--color-warning) / 0.25);
+  }
+  .badge-poor {
+    background: hsla(var(--color-danger) / 0.1);
+    color: hsl(var(--color-danger));
+    border: 1px solid hsla(var(--color-danger) / 0.25);
+  }
+
+  /* Atmospheric background layers */
+  .bg-atmosphere {
+    position: relative;
+  }
+  .bg-atmosphere::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(circle at 1px 1px, hsla(var(--color-text-secondary) / 0.06) 1px, transparent 0);
+    background-size: 32px 32px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .hero-glow {
+    background: radial-gradient(ellipse 60% 50% at 50% 40%, hsla(var(--color-accent-green) / 0.04), transparent);
+  }
+
+  /* Shimmer skeleton */
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+  .skeleton-shimmer {
+    background: linear-gradient(90deg, hsl(var(--color-bg-surface1)) 25%, hsl(var(--color-bg-surface2)) 50%, hsl(var(--color-bg-surface1)) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+}
